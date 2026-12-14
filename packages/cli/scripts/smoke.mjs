@@ -76,6 +76,13 @@ async function withTemp(fn) {
 }
 
 await withTemp(async (dir) => {
+  const { version } = await readJson(join(root, "package.json"));
+  const result = run(dir, ["--version"]);
+  assert(result.stdout.trim() === version, "--version should print the version");
+  assert(result.stderr === "", "--version should not report an error");
+});
+
+await withTemp(async (dir) => {
   const result = run(dir, ["init"]);
   assert(result.stdout.includes("✔  Agent skill"), "missing skill checkmark");
   assert(result.stdout.includes("✔  MCP server"), "missing mcp checkmark");
@@ -118,7 +125,7 @@ await withTemp(async (dir) => {
   assert(agents.includes("<!-- END:vengeance-ui -->"), "agents end marker");
   assert(
     claudeMd.includes(
-      "raw.githubusercontent.com/Ashutoshx7/VengeanceUI/main/public/r/{componentName}.json",
+      "raw.githubusercontent.com/Ashutoshx11/VengeanceUI/main/public/r/{componentName}.json",
     ),
     "install url",
   );
